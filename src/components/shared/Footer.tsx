@@ -71,15 +71,14 @@ export default function Footer() {
         {/* Disclaimer & Copyright */}
         <div className="mt-10 pt-8 border-t border-white/5">
           <p className="text-text-muted text-xs leading-relaxed mb-4">
-            <strong className="text-text-secondary">Tuyên bố miễn trừ trách nhiệm:</strong> Thông
-            tin trên trang mang tính tham khảo, cập nhật tháng 04/2026. Các số liệu về lợi suất,
-            tăng giá chỉ mang tính ước tính dựa trên dữ liệu thị trường và không phải cam kết từ
-            chủ đầu tư. Vui lòng kiểm tra hồ sơ pháp lý gốc tại Sở Xây dựng TP. Đà Nẵng và liên
-            hệ trực tiếp với đơn vị phân phối chính thức trước khi giao dịch.
+            <strong className="text-text-secondary">Miễn trừ trách nhiệm:</strong> Thông tin được cập nhật vào tháng 04/2026 và chỉ mang tính chất tham khảo. Các chỉ số về lợi suất và tiềm năng tăng giá là ước tính dựa trên dữ liệu thị trường tại thời điểm công bố, không cấu thành một cam kết lợi nhuận từ phía Chủ đầu tư. Quý khách hàng vui lòng đối chiếu hồ sơ pháp lý chính thức tại Sở Xây dựng TP. Đà Nẵng và tham vấn đơn vị phân phối ủy quyền trước khi thực hiện giao dịch.
           </p>
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-text-muted text-xs">
-            <p>© 2026 The Legend Danang. Chủ đầu tư: Công ty TNHH MTV VIPICO.</p>
-            <p>Phát triển bởi ROX Signature — Thành viên ROX Group.</p>
+            <div>
+              <p>© 2026 The Legend Danang.</p>
+              <p>Chủ đầu tư: Công ty TNHH MTV VIPICO.</p>
+            </div>
+            <p>Phát triển bởi: ROX Signature — Thành viên ROX Group.</p>
           </div>
         </div>
       </div>
