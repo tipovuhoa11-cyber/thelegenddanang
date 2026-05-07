@@ -2,26 +2,175 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==============================
+   Design Tokens — The Legend Danang
+   ============================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg-primary: #08080E;
+  --bg-secondary: #111118;
+  --bg-card: #18181F;
+
+  /* Gold Palette */
+  --gold-500: #C9A84C;
+  --gold-400: #D4B76A;
+  --gold-200: #EDD9A3;
+
+  /* Text */
+  --text-primary: #F0EBE0;
+  --text-secondary: #9E9080;
+  --text-muted: #504A44;
+
+  /* Accent */
+  --blue-ocean: #0F2942;
+
+  /* Gradients */
+  --grad-hero: linear-gradient(160deg, #08080E 0%, #0F1820 100%);
+  --grad-gold: linear-gradient(90deg, #C9A84C, #EDD9A3, #C9A84C);
+  --grad-card: linear-gradient(180deg, rgba(201,168,76,0.06) 0%, rgba(201,168,76,0) 100%);
+
+  /* Borders */
+  --border-gold: 1px solid rgba(201, 168, 76, 0.18);
+  --border-subtle: 1px solid rgba(240, 235, 224, 0.06);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==============================
+   Base Styles
+   ============================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+::selection {
+  background-color: rgba(201, 168, 76, 0.3);
+  color: var(--text-primary);
+}
+
+/* ==============================
+   Component Utilities
+   ============================== */
+
+@layer components {
+  /* Section wrapper */
+  .section-padding {
+    @apply px-5 py-[72px] md:px-8 md:py-[120px] lg:px-16;
   }
+
+  .section-container {
+    @apply mx-auto max-w-[1200px];
+  }
+
+  /* Gold accent line */
+  .gold-line {
+    @apply h-[2px] w-16 bg-gradient-to-r from-gold-500 to-gold-200;
+  }
+
+  .gold-line-center {
+    @apply gold-line mx-auto;
+  }
+
+  /* Heading styles */
+  .heading-section {
+    @apply font-heading text-h2-mobile md:text-h2-desktop font-semibold tracking-tight;
+  }
+
+  .heading-sub {
+    @apply font-heading text-h3-mobile md:text-h3-desktop font-semibold;
+  }
+
+  /* Gold text */
+  .text-gold-gradient {
+    background: var(--grad-gold);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card base */
+  .card {
+    @apply rounded-card bg-bg-card border border-white/[0.06] shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover hover:border-gold-500/20;
+  }
+
+  /* CTA Button - Primary */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-btn px-7 py-3.5
+           font-body font-bold text-[15px] text-bg-primary
+           bg-gradient-to-r from-gold-500 via-gold-200 to-gold-500
+           bg-[length:200%_auto]
+           transition-all duration-300
+           hover:bg-right hover:shadow-glow
+           active:scale-[0.98];
+  }
+
+  /* CTA Button - Secondary */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-btn px-7 py-3.5
+           font-body font-bold text-[15px] text-gold-400
+           border border-gold-500/30
+           bg-transparent
+           transition-all duration-300
+           hover:bg-gold-500/10 hover:border-gold-500/50;
+  }
+
+  /* Stat card with gold top border */
+  .stat-card {
+    @apply card p-6 text-center relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: "";
+    @apply absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-500 to-transparent;
+  }
+
+  /* Gold badge */
+  .badge-gold {
+    @apply inline-flex items-center gap-1.5 rounded-full
+           px-3 py-1 text-xs font-medium
+           bg-gold-500/10 text-gold-400 border border-gold-500/20;
+  }
+}
+
+/* ==============================
+   Scrollbar
+   ============================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-500);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-400);
 }
