@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import ScrollReveal from "../shared/ScrollReveal";
 
-const PAYMENT_AMOUNT = 19000;
 const POLLING_INTERVAL = 4000; // 4 seconds
-const TIMEOUT_LIMIT = 60000; // 60 seconds
 
 export default function CtaSection() {
   const [formState, setFormState] = useState({
